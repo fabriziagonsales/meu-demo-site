@@ -208,6 +208,40 @@
   }
   @keyframes pulse-wpp { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.45)} 50%{box-shadow:0 4px 32px rgba(37,211,102,.7)} }
 
+  /* ════ DEPOIMENTOS ════ */
+  .depo-bg { background:linear-gradient(160deg,#faf5ff,#ede9fe); }
+  .depo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; margin-top:52px; }
+  .depo-card { background:white; border-radius:20px; padding:28px; border:1.5px solid var(--border); position:relative; }
+  .depo-card::before { content:'"'; position:absolute; top:12px; right:20px; font-size:5rem; line-height:1; color:var(--border); font-family:'Cormorant Garamond',serif; pointer-events:none; }
+  .depo-stars { color:#f59e0b; font-size:.9rem; margin-bottom:12px; }
+  .depo-card p { font-size:.88rem; color:var(--gray); line-height:1.7; margin-bottom:18px; font-style:italic; }
+  .depo-author { display:flex; align-items:center; gap:12px; }
+  .depo-avatar { width:44px; height:44px; border-radius:50%; object-fit:cover; }
+  .depo-name { font-weight:700; font-size:.9rem; color:var(--dark); }
+  .depo-role { font-size:.75rem; color:var(--gray); }
+
+  /* ════ PREÇOS ════ */
+  .preco-bg { background:var(--white); }
+  .preco-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; margin-top:52px; max-width:960px; margin-left:auto; margin-right:auto; }
+  .preco-card { background:white; border:1.5px solid var(--border); border-radius:20px; padding:36px 30px; text-align:center; transition:transform .25s, box-shadow .25s; position:relative; }
+  .preco-card.destaque { border-color:var(--primary); box-shadow:0 12px 40px rgba(124,58,237,.18); }
+  .preco-destaque-badge { position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:linear-gradient(135deg,var(--primary),var(--pink)); color:white; font-size:.7rem; font-weight:700; padding:4px 16px; border-radius:20px; white-space:nowrap; }
+  .preco-card:not(.destaque):hover { transform:translateY(-5px); box-shadow:0 16px 40px rgba(124,58,237,.12); }
+  .preco-icon { font-size:2.4rem; margin-bottom:14px; }
+  .preco-card h3 { font-size:1.15rem; font-weight:700; color:var(--dark); margin-bottom:8px; }
+  .preco-desc { font-size:.83rem; color:var(--gray); line-height:1.6; margin-bottom:22px; min-height:42px; }
+  .preco-valor { font-family:'Cormorant Garamond',serif; font-size:2.6rem; font-weight:700; color:var(--primary); line-height:1; margin-bottom:4px; }
+  .preco-valor small { font-family:'DM Sans',sans-serif; font-size:.72rem; font-weight:500; color:var(--gray); }
+  .preco-obs { font-size:.72rem; color:var(--gray); margin-bottom:22px; }
+  .preco-items { display:flex; flex-direction:column; gap:9px; margin:20px 0 28px; text-align:left; }
+  .preco-item { display:flex; align-items:center; gap:9px; font-size:.83rem; color:var(--text); }
+  .preco-item::before { content:'✓'; width:20px; height:20px; border-radius:50%; background:var(--light); color:var(--primary); font-size:.65rem; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .btn-preco { width:100%; padding:13px; border-radius:10px; font-weight:700; font-size:.9rem; border:2px solid var(--primary); color:var(--primary); background:transparent; cursor:pointer; transition:all .2s; font-family:'DM Sans',sans-serif; text-decoration:none; display:block; }
+  .btn-preco:hover { background:linear-gradient(135deg,var(--primary),var(--pink)); color:white; border-color:transparent; }
+  .destaque .btn-preco { background:linear-gradient(135deg,var(--primary),var(--pink)); color:white; border-color:transparent; }
+  .preco-nota { text-align:center; margin-top:28px; font-size:.82rem; color:var(--gray); }
+  .preco-nota a { color:var(--primary); font-weight:600; text-decoration:none; }
+
   /* ════ REVEAL ════ */
   .reveal { opacity:0; transform:translateY(28px); transition:opacity .6s ease, transform .6s ease; }
   .reveal.visible { opacity:1; transform:none; }
@@ -241,6 +275,7 @@
     <a href="#servicos">Serviços</a>
     <a href="#portfolio">Portfólio</a>
     <a href="#como-funciona">Como funciona</a>
+    <a href="#precos">Preços</a>
     <a href="#contato" class="nav-cta">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.529 5.857L0 24l6.335-1.509A11.938 11.938 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.854 0-3.6-.5-5.1-1.373l-.366-.217-3.76.896.953-3.667-.237-.381A9.955 9.955 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
       Fale comigo
@@ -270,9 +305,9 @@
       <a class="btn-outline" href="#portfolio">Ver exemplos →</a>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">+10</div><div class="stat-label">demos criados</div></div>
+      <div class="stat"><div class="stat-num">10+</div><div class="stat-label">demos prontos</div></div>
       <div class="stat"><div class="stat-num">3</div><div class="stat-label">tipos de solução</div></div>
-      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">personalizado</div></div>
+      <div class="stat"><div class="stat-num">7 dias</div><div class="stat-label">entrega média</div></div>
     </div>
   </div>
 </section>
@@ -412,6 +447,109 @@
           <span class="port-tag" style="background:#e0f2fe;color:#0c4a6e">🌐 Site</span>
         </div>
       </a>
+      <a class="port-card reveal" href="https://fabriziagonsales.github.io/teste2/demos/agenda-barbearia/" target="_blank">
+        <div class="port-thumb" style="background:linear-gradient(135deg,#0f0f0f,#c9922a)">
+          <div style="font-size:3rem;position:relative;z-index:1">✂️</div>
+          <div class="port-overlay"><span>Ver demo →</span></div>
+        </div>
+        <div class="port-info">
+          <h4>BarberPro — Agenda Digital</h4>
+          <p>Agenda por barbeiro com fechamento do dia</p>
+          <span class="port-tag" style="background:#fef3c7;color:#92400e">📅 Agenda</span>
+        </div>
+      </a>
+      <a class="port-card reveal" href="https://fabriziagonsales.github.io/teste2/demos/agenda-dentista/" target="_blank">
+        <div class="port-thumb" style="background:linear-gradient(135deg,#0f1f35,#0d9488)">
+          <div style="font-size:3rem;position:relative;z-index:1">🦷</div>
+          <div class="port-overlay"><span>Ver demo →</span></div>
+        </div>
+        <div class="port-info">
+          <h4>OralClin — Agenda Dentista</h4>
+          <p>Agenda para clínica com 3 doutores e solicitação de cliente</p>
+          <span class="port-tag" style="background:#ccfbf1;color:#0f766e">📅 Agenda</span>
+        </div>
+      </a>
+      <a class="port-card reveal" href="https://fabriziagonsales.github.io/teste2/demos/academia/" target="_blank">
+        <div class="port-thumb" style="background:linear-gradient(135deg,#1e3a5f,#f59e0b)">
+          <div style="font-size:3rem;position:relative;z-index:1">💪</div>
+          <div class="port-overlay"><span>Ver demo →</span></div>
+        </div>
+        <div class="port-info">
+          <h4>Academia</h4>
+          <p>Site com planos, avaliações e localização</p>
+          <span class="port-tag" style="background:#f5f3ff;color:#6d28d9">🌐 Site</span>
+        </div>
+      </a>
+      <a class="port-card reveal" href="https://fabriziagonsales.github.io/teste2/demos/clinica-estetica/" target="_blank">
+        <div class="port-thumb" style="background:linear-gradient(135deg,#4a1942,#e91e8c)">
+          <div style="font-size:3rem;position:relative;z-index:1">✨</div>
+          <div class="port-overlay"><span>Ver demo →</span></div>
+        </div>
+        <div class="port-info">
+          <h4>Clínica Estética</h4>
+          <p>Site com slider antes/depois e chatbot</p>
+          <span class="port-tag" style="background:#fce7f3;color:#9d174d">🌐 Site</span>
+        </div>
+      </a>
+      <a class="port-card reveal" href="https://fabriziagonsales.github.io/petshop/" target="_blank">
+        <div class="port-thumb" style="background:linear-gradient(135deg,#1a4731,#059669)">
+          <div style="font-size:3rem;position:relative;z-index:1">🐾</div>
+          <div class="port-overlay"><span>Ver demo →</span></div>
+        </div>
+        <div class="port-info">
+          <h4>PetShop</h4>
+          <p>Site com serviços, galeria e agendamento</p>
+          <span class="port-tag" style="background:#d1fae5;color:#065f46">🌐 Site</span>
+        </div>
+      </a>
+      <a class="port-card reveal" href="https://fabriziagonsales.github.io/odontologia/" target="_blank">
+        <div class="port-thumb" style="background:linear-gradient(135deg,#0f1f35,#b8973a)">
+          <div style="font-size:3rem;position:relative;z-index:1">🏥</div>
+          <div class="port-overlay"><span>Ver demo →</span></div>
+        </div>
+        <div class="port-info">
+          <h4>Odontologia Premium</h4>
+          <p>Site completo com antes/depois e avaliações</p>
+          <span class="port-tag" style="background:#e0f2fe;color:#0c4a6e">🌐 Site</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DEPOIMENTOS ══ -->
+<section class="depo-bg">
+  <div class="section-center">
+    <div style="text-align:center" class="reveal">
+      <span class="section-tag">Depoimentos</span>
+      <h2 class="section-title">O que os clientes dizem</h2>
+      <p class="section-sub" style="margin:0 auto">Cada projeto entregue é um negócio que cresce no digital.</p>
+    </div>
+    <div class="depo-grid">
+      <div class="depo-card reveal">
+        <div class="depo-stars">★★★★★</div>
+        <p>A Fabrizia entregou o site da minha barbearia em menos de uma semana! Ficou profissional, moderno e super bonito. Já recebi vários clientes novos pelo link do WhatsApp.</p>
+        <div class="depo-author">
+          <img class="depo-avatar" src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Marcos">
+          <div><div class="depo-name">Marcos S.</div><div class="depo-role">Dono de barbearia</div></div>
+        </div>
+      </div>
+      <div class="depo-card reveal">
+        <div class="depo-stars">★★★★★</div>
+        <p>Nossa clínica precisava de uma agenda digital e a Fabrizia criou exatamente o que a gente precisava. As pacientes adoram conseguir ver os horários e solicitar online.</p>
+        <div class="depo-author">
+          <img class="depo-avatar" src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Ana">
+          <div><div class="depo-name">Ana C.</div><div class="depo-role">Proprietária de clínica</div></div>
+        </div>
+      </div>
+      <div class="depo-card reveal">
+        <div class="depo-stars">★★★★★</div>
+        <p>O cardápio digital que ela fez para o nosso restaurante ficou incrível! Os clientes fazem pedido pelo WhatsApp com muito mais facilidade. Vale cada centavo do investimento.</p>
+        <div class="depo-author">
+          <img class="depo-avatar" src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Carla">
+          <div><div class="depo-name">Carla M.</div><div class="depo-role">Dona de restaurante</div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -455,6 +593,65 @@
         <p>Após a entrega, fico disponível para ajustes e dúvidas. Você não fica sozinha.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ══ PREÇOS ══ -->
+<section class="preco-bg" id="precos">
+  <div class="section-center">
+    <div style="text-align:center" class="reveal">
+      <span class="section-tag">Investimento</span>
+      <h2 class="section-title">Planos para cada negócio</h2>
+      <p class="section-sub" style="margin:0 auto">Todos os planos incluem site personalizado, publicação na internet e suporte após a entrega.</p>
+    </div>
+    <div class="preco-grid">
+      <div class="preco-card reveal">
+        <div class="preco-icon">🌐</div>
+        <h3>Site Básico</h3>
+        <p class="preco-desc">Ideal para quem quer marcar presença no digital</p>
+        <div class="preco-valor">R$ 297<small> pagamento único</small></div>
+        <div class="preco-items">
+          <div class="preco-item">Site responsivo (mobile-first)</div>
+          <div class="preco-item">Seções: serviços, sobre, contato</div>
+          <div class="preco-item">Botão WhatsApp em todas as páginas</div>
+          <div class="preco-item">Publicação na internet</div>
+          <div class="preco-item">1 rodada de ajustes</div>
+        </div>
+        <a class="btn-preco" href="https://wa.me/5551997471429?text=Olá%20Fabrizia!%20Tenho%20interesse%20no%20plano%20Site%20Básico%20(R%24%20297)" target="_blank">Quero este plano</a>
+      </div>
+      <div class="preco-card destaque reveal">
+        <div class="preco-destaque-badge">⭐ Mais escolhido</div>
+        <div class="preco-icon">💫</div>
+        <h3>Site Completo</h3>
+        <p class="preco-desc">Com chatbot e todos os recursos que seu negócio precisa</p>
+        <div class="preco-valor">R$ 497<small> pagamento único</small></div>
+        <div class="preco-items">
+          <div class="preco-item">Tudo do plano básico</div>
+          <div class="preco-item">Chatbot de atendimento automático</div>
+          <div class="preco-item">Galeria de fotos / slider antes-depois</div>
+          <div class="preco-item">Avaliações de clientes</div>
+          <div class="preco-item">Mapa de localização integrado</div>
+          <div class="preco-item">2 rodadas de ajustes</div>
+        </div>
+        <a class="btn-preco" href="https://wa.me/5551997471429?text=Olá%20Fabrizia!%20Tenho%20interesse%20no%20plano%20Site%20Completo%20(R%24%20497)" target="_blank">Quero este plano</a>
+      </div>
+      <div class="preco-card reveal">
+        <div class="preco-icon">📅</div>
+        <h3>Site + Agenda</h3>
+        <p class="preco-desc">A solução completa: site profissional + agenda digital integrada</p>
+        <div class="preco-valor">R$ 797<small> pagamento único</small></div>
+        <div class="preco-items">
+          <div class="preco-item">Tudo do plano completo</div>
+          <div class="preco-item">Agenda digital interativa</div>
+          <div class="preco-item">Controle por profissional</div>
+          <div class="preco-item">Fechamento do dia automático</div>
+          <div class="preco-item">Solicitação de horário pelo cliente</div>
+          <div class="preco-item">Ajustes ilimitados na entrega</div>
+        </div>
+        <a class="btn-preco" href="https://wa.me/5551997471429?text=Olá%20Fabrizia!%20Tenho%20interesse%20no%20plano%20Site%20+%20Agenda%20(R%24%20797)" target="_blank">Quero este plano</a>
+      </div>
+    </div>
+    <p class="preco-nota reveal">Precisa de algo diferente? <a href="https://wa.me/5551997471429?text=Olá%20Fabrizia!%20Preciso%20de%20um%20orçamento%20personalizado" target="_blank">Me chama no WhatsApp</a> e fazemos um orçamento sob medida.</p>
   </div>
 </section>
 
